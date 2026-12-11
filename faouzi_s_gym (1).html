@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faouzi's Gym | نادي فوزي الرياضي - المجاز، الشارقة</title>
+    <!-- تحميل خط Cairo العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        gymBlue: {
+                            950: '#060D1F',
+                            900: '#0F172A',
+                            800: '#1E3A8A',
+                            700: '#1D4ED8',
+                            600: '#2563EB',
+                        },
+                        gymYellow: {
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gymBlue-950 text-white font-sans antialiased selection:bg-gymYellow-400 selection:text-gymBlue-950 overflow-x-hidden">
+
+    <!-- رسالة إشعارات تفاعلية (بديل alert) -->
+    <div id="toastNotification" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-gymYellow-400 text-gymBlue-950 font-bold px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <span id="toastMessage">تم نسخ الرقم بنجاح!</span>
+    </div>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="fixed top-0 w-full z-40 bg-gymBlue-950/90 backdrop-blur-md border-b border-gymBlue-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-gymYellow-400 flex items-center justify-center text-gymBlue-950 font-black text-2xl shadow-lg shadow-gymYellow-400/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-black tracking-wide text-white leading-none">FAOUZI'S <span class="text-gymYellow-400">GYM</span></span>
+                        <span class="text-xs text-blue-300 font-semibold">نادي فوزي الرياضي • الشارقة</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden md:flex items-center gap-8 font-bold text-sm">
+                    <a href="#features" class="text-blue-100 hover:text-gymYellow-400 transition-colors">المميزات والمعدات</a>
+                    <a href="#gallery" class="text-blue-100 hover:text-gymYellow-400 transition-colors">معرض الصور والأبطال</a>
+                    <a href="#reviews" class="text-blue-100 hover:text-gymYellow-400 transition-colors">آراء المتدربين</a>
+                    <a href="#location" class="text-blue-100 hover:text-gymYellow-400 transition-colors">الموقع والأوقات</a>
+                    <a href="#join" class="bg-gymYellow-400 hover:bg-gymYellow-500 text-gymBlue-950 px-5 py-2.5 rounded-xl font-extrabold transition-all shadow-lg shadow-gymYellow-400/20">
+                        احجز حصة تجريبية
+                    </a>
+                </nav>
+
+                <!-- زر القائمة للهواتف -->
+                <button id="mobileMenuBtn" class="md:hidden p-3 rounded-xl bg-gymBlue-900 text-gymYellow-400 hover:bg-gymBlue-800 transition-colors" aria-label="القائمة">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للهواتف -->
+        <div id="mobileMenu" class="hidden md:hidden bg-gymBlue-900 border-b border-gymBlue-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#features" class="block py-2.5 px-4 rounded-xl hover:bg-gymBlue-800 font-bold text-blue-100">المميزات والمعدات</a>
+            <a href="#gallery" class="block py-2.5 px-4 rounded-xl hover:bg-gymBlue-800 font-bold text-blue-100">معرض الصور والأبطال</a>
+            <a href="#reviews" class="block py-2.5 px-4 rounded-xl hover:bg-gymBlue-800 font-bold text-blue-100">آراء المتدربين</a>
+            <a href="#location" class="block py-2.5 px-4 rounded-xl hover:bg-gymBlue-800 font-bold text-blue-100">الموقع والأوقات</a>
+            <a href="#join" class="block py-3 px-4 rounded-xl bg-gymYellow-400 text-gymBlue-950 font-extrabold text-center">احجز حصة تجريبية</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- خلفيات جمالية متدرجة -->
+        <div class="absolute inset-0 bg-gradient-to-b from-gymBlue-900 via-gymBlue-950 to-gymBlue-950 z-0"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gymYellow-400/15 rounded-full blur-3xl z-0"></div>
+        <div class="absolute top-1/2 -left-24 w-96 h-96 bg-gymBlue-600/20 rounded-full blur-3xl z-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- النصوص الرئيسية -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <!-- شارة التقييم -->
+                    <div class="inline-flex items-center gap-2 bg-gymBlue-900/90 border border-gymYellow-400/40 px-4 py-2 rounded-full shadow-md">
+                        <div class="flex text-gymYellow-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="font-extrabold text-white text-sm">4.3</span>
+                        <span class="text-blue-200 text-xs">(62 تقييم على خرائط جوجل)</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+                        تجربة التدريب الحقيقية في قلب <span class="text-gymYellow-400">المجاز</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-blue-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        مرحباً بك في <strong class="text-white">Faouzi's Gym</strong> — وجهتك المثالية لبناء القوة واللياقة البدنية في الشارقة. مساحة واسعة، أوزان حديدية أصلية تمنحك إحساس الجيم الحقيقي، ومدربون شغوفون لمساعدتك على تحقيق أهدافك.
+                    </p>
+
+                    <!-- أزرار الإجراءات السريعة -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#join" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gymYellow-400 hover:bg-gymYellow-500 text-gymBlue-950 font-black text-lg shadow-xl shadow-gymYellow-400/25 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <span>ابدأ تدريبك اليوم</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                        <a href="tel:065559335" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gymBlue-800/80 hover:bg-gymBlue-700 border border-blue-600/50 text-white font-bold text-lg transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-phone-volume text-gymYellow-400"></i>
+                            <span dir="ltr">06 555 9335</span>
+                        </a>
+                    </div>
+
+                    <!-- شريط المعلومات السريعة -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-gymBlue-800/60">
+                        <div class="flex items-center gap-3 justify-center lg:justify-start">
+                            <div class="w-10 h-10 rounded-xl bg-gymBlue-900 flex items-center justify-center text-gymYellow-400 shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs text-blue-300">ساعات العمل</span>
+                                <span class="font-bold text-sm text-white">يفتح 1:00 ظهراً</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 justify-center lg:justify-start">
+                            <div class="w-10 h-10 rounded-xl bg-gymBlue-900 flex items-center justify-center text-gymYellow-400 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs text-blue-300">الموقع</span>
+                                <span class="font-bold text-sm text-white">المجاز 2، الشارقة</span>
+                            </div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 flex items-center gap-3 justify-center lg:justify-start">
+                            <div class="w-10 h-10 rounded-xl bg-gymBlue-900 flex items-center justify-center text-gymYellow-400 shrink-0">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <div class="text-right">
+                                <span class="block text-xs text-blue-300">التصنيف</span>
+                                <span class="font-bold text-sm text-white">مركز لياقة وجمباز</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية جانبية (SVG + بطاقات إحصائية) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-gradient-to-br from-gymBlue-800 to-gymBlue-900 p-6 sm:p-8 rounded-3xl border-2 border-gymYellow-400/30 shadow-2xl">
+                        <!-- شارة علوية -->
+                        <div class="absolute -top-4 left-6 bg-gymYellow-400 text-gymBlue-950 font-black text-xs px-4 py-1.5 rounded-full shadow-lg">
+                            قيمة 10/10 ومعدات متكاملة 🔥
+                        </div>
+
+                        <!-- رسم SVG رياضي احترافي -->
+                        <div class="bg-gymBlue-950/70 rounded-2xl p-6 mb-6 flex flex-col items-center justify-center border border-gymBlue-700/50">
+                            <svg class="w-36 h-36 text-gymYellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.4)]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- بار حديدي وأقراص أوزان -->
+                                <rect x="20" y="94" width="160" height="12" rx="6" fill="#2563EB"/>
+                                <!-- أقراص اليسار -->
+                                <rect x="35" y="55" width="14" height="90" rx="4" fill="#FACC15"/>
+                                <rect x="53" y="68" width="12" height="64" rx="4" fill="#EAB308"/>
+                                <rect x="69" y="78" width="10" height="44" rx="3" fill="#60A5FA"/>
+                                <!-- أقراص اليمين -->
+                                <rect x="151" y="55" width="14" height="90" rx="4" fill="#FACC15"/>
+                                <rect x="135" y="68" width="12" height="64" rx="4" fill="#EAB308"/>
+                                <rect x="121" y="78" width="10" height="44" rx="3" fill="#60A5FA"/>
+                                <!-- أقفال البار -->
+                                <rect x="24" y="86" width="7" height="28" rx="2" fill="#FFFFFF"/>
+                                <rect x="169" y="86" width="7" height="28" rx="2" fill="#FFFFFF"/>
+                            </svg>
+                            <p class="mt-3 text-center font-extrabold text-lg text-white">أوزان حديدية حقيقية & مساحة واسعة</p>
+                            <p class="text-xs text-blue-300 text-center mt-1">أجواء حماسية تناسب المبتدئين والمحترفين</p>
+                        </div>
+
+                        <!-- أوقات الذروة والنشاط -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="font-bold text-blue-100">أوقات الذروة (السبت)</span>
+                                <span class="text-gymYellow-400 font-bold text-xs">الأكثر نشاطاً: 6 م - 9 م</span>
+                            </div>
+                            <!-- مخطط أعمدة بسيط لأوقات الذروة -->
+                            <div class="grid grid-cols-6 gap-2 items-end h-16 bg-gymBlue-950/60 p-3 rounded-xl">
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-full bg-gymBlue-700/40 h-2 rounded-t"></div>
+                                    <span class="text-[10px] text-blue-400">9ص</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-full bg-gymBlue-700/40 h-2 rounded-t"></div>
+                                    <span class="text-[10px] text-blue-400">12م</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-full bg-gymYellow-400/60 h-5 rounded-t"></div>
+                                    <span class="text-[10px] text-blue-300">1م</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-full bg-gymYellow-400/80 h-7 rounded-t"></div>
+                                    <span class="text-[10px] text-blue-300">3م</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-full bg-gymYellow-400 h-10 rounded-t"></div>
+                                    <span class="text-[10px] text-gymYellow-400 font-bold">6م</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <div class="w-full bg-gymYellow-400/90 h-9 rounded-t"></div>
+                                    <span class="text-[10px] text-blue-300">9م</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات والمعدات (Features Section) -->
+    <section id="features" class="py-20 bg-gymBlue-900/60 border-y border-gymBlue-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gymYellow-400 font-extrabold text-sm tracking-wider uppercase">لماذا تختار نادي فوزي؟</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">كل ما تحتاجه لتمرين مثالي تحت سقف واحد</h2>
+                <p class="text-blue-200 mt-4">نجمع بين المعدات المتكاملة والأجواء الودودة والأسعار التنافسية لنمنحك تجربة رياضية استثنائية في الشارقة.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- بطاقة 1 -->
+                <div class="bg-gymBlue-950 p-7 rounded-3xl border border-gymBlue-800 hover:border-gymYellow-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gymYellow-400/10 text-gymYellow-400 flex items-center justify-center text-2xl mb-5 group-hover:bg-gymYellow-400 group-hover:text-gymBlue-950 transition-colors">
+                        <i class="fa-solid fa-weight-hanging"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">أوزان حديدية ودمبلز أصلية</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed">
+                        أقراص أوزان معدنية (Metal Plates) ودمبلز متكاملة تمنحك إحساس الصالات الرياضية الكلاسيكية الحقيقية لتمارين القوة وكمال الأجسام.
+                    </p>
+                </div>
+
+                <!-- بطاقة 2 -->
+                <div class="bg-gymBlue-950 p-7 rounded-3xl border border-gymBlue-800 hover:border-gymYellow-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gymYellow-400/10 text-gymYellow-400 flex items-center justify-center text-2xl mb-5 group-hover:bg-gymYellow-400 group-hover:text-gymBlue-950 transition-colors">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">مساحة تدريب واسعة ومريحة</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed">
+                        توزيع ذكي للأجهزة ومساحة كافية تتيح لك حرية الحركة والتنقل بين التمارين بكل راحة ودون ازدحام.
+                    </p>
+                </div>
+
+                <!-- بطاقة 3 -->
+                <div class="bg-gymBlue-950 p-7 rounded-3xl border border-gymBlue-800 hover:border-gymYellow-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gymYellow-400/10 text-gymYellow-400 flex items-center justify-center text-2xl mb-5 group-hover:bg-gymYellow-400 group-hover:text-gymBlue-950 transition-colors">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">مدربون شغوفون ومحترفون</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed">
+                        إشراف مباشر من مدربين ذوي خبرة عالية وشغف حقيقي بالرياضة — مثل المدرب المميز <span class="text-gymYellow-400 font-bold">راميش (Ramesh)</span> — لضمان أدائك الصحيح.
+                    </p>
+                </div>
+
+                <!-- بطاقة 4 -->
+                <div class="bg-gymBlue-950 p-7 rounded-3xl border border-gymBlue-800 hover:border-gymYellow-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gymYellow-400/10 text-gymYellow-400 flex items-center justify-center text-2xl mb-5 group-hover:bg-gymYellow-400 group-hover:text-gymBlue-950 transition-colors">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">أجهزة ومعدات حديثة</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed">
+                        تشكيلة متكاملة من أجهزة المقاومة والكارديو ومقاعد التمرين لتغطية جميع عضلات الجسم بكفاءة عالية.
+                    </p>
+                </div>
+
+                <!-- بطاقة 5 -->
+                <div class="bg-gymBlue-950 p-7 rounded-3xl border border-gymBlue-800 hover:border-gymYellow-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gymYellow-400/10 text-gymYellow-400 flex items-center justify-center text-2xl mb-5 group-hover:bg-gymYellow-400 group-hover:text-gymBlue-950 transition-colors">
+                        <i class="fa-solid fa-handshake-angle"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">أجواء ودودة ومشجعة</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed">
+                        مجتمع رياضي متعاون وبيئة إيجابية ترحب بالجميع وتشجعك على الاستمرار والالتزام بجدولك الرياضي.
+                    </p>
+                </div>
+
+                <!-- بطاقة 6 -->
+                <div class="bg-gymBlue-950 p-7 rounded-3xl border border-gymBlue-800 hover:border-gymYellow-400 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gymYellow-400/10 text-gymYellow-400 flex items-center justify-center text-2xl mb-5 group-hover:bg-gymYellow-400 group-hover:text-gymBlue-950 transition-colors">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white mb-2">أفضل قيمة مقابل السعر</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed">
+                        باقات اشتراك مرنة ومناسبة للجميع تمنحك جودة تدريب 10/10 دون تكاليف مبالغ فيها.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الصور الاحترافي والتفاعلي (Gallery Section) -->
+    <section id="gallery" class="py-20 bg-gymBlue-950 relative overflow-hidden">
+        <!-- إضاءة خلفية جمالية -->
+        <div class="absolute top-20 right-10 w-80 h-80 bg-gymYellow-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-20 left-10 w-80 h-80 bg-gymBlue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gymYellow-400/15 text-gymYellow-400 font-extrabold text-xs tracking-wider uppercase mb-3">
+                    <i class="fa-solid fa-camera-retro"></i>
+                    <span>أجواء القوة والحماس</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">معرض الأبطال، الأوزان الثقيلة وصالات الجيم</h2>
+                <p class="text-blue-200 mt-3">استلهم طاقتك من لقطات حقيقية لتمارين كمال الأجسام، رفع الأوزان العالية، وتجهيزات الصالات الرياضية الاحترافية.</p>
+            </div>
+
+            <!-- أزرار الفلترة التفاعلية -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="galleryFilters">
+                <button data-filter="all" class="filter-btn active px-6 py-3 rounded-2xl bg-gymYellow-400 text-gymBlue-950 font-black text-sm shadow-lg shadow-gymYellow-400/20 transition-all cursor-pointer">
+                    الكل (9)
+                </button>
+                <button data-filter="heavy" class="filter-btn px-6 py-3 rounded-2xl bg-gymBlue-900 hover:bg-gymBlue-800 text-blue-100 border border-gymBlue-700 font-bold text-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-dumbbell ml-1.5 text-gymYellow-400"></i>
+                    رفع أوزان ثقيلة
+                </button>
+                <button data-filter="bodybuilders" class="filter-btn px-6 py-3 rounded-2xl bg-gymBlue-900 hover:bg-gymBlue-800 text-blue-100 border border-gymBlue-700 font-bold text-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-fire-flame-curved ml-1.5 text-gymYellow-400"></i>
+                    أبطال وعضلات
+                </button>
+                <button data-filter="gyms" class="filter-btn px-6 py-3 rounded-2xl bg-gymBlue-900 hover:bg-gymBlue-800 text-blue-100 border border-gymBlue-700 font-bold text-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-building ml-1.5 text-gymYellow-400"></i>
+                    صالات ومعدات
+                </button>
+            </div>
+
+            <!-- شبكة الصور (Gallery Grid) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+                
+                <!-- صورة 1: رفع أوزان ثقيلة (ديدليفت) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="heavy"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Deadlift+Heavy+Weights'"
+                             alt="رفع أوزان ثقيلة - تمرين الديدليفت"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black text-xs shadow-md">
+                        رفع أوزان ثقيلة
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">قوة الرفعة الميتة (Deadlift)</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">أقراص أوزان حديدية ثقيلة لزيادة القوة البدنية وبناء عضلات الظهر والأرجل.</p>
+                    </div>
+                </div>
+
+                <!-- صورة 2: أبطال وعضلات (لاعب كمال أجسام) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="bodybuilders"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Bodybuilding+Champion'"
+                             alt="لاعب كمال أجسام مفتول العضلات"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymBlue-700 text-gymYellow-400 border border-gymYellow-400/40 font-black text-xs shadow-md">
+                        أبطال وعضلات
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">التزام وانضباط كمال الأجسام</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">نحت العضلات والوصول لأعلى مستويات التناسق العضلي واللياقة البدنية.</p>
+                    </div>
+                </div>
+
+                <!-- صورة 3: صالات ومعدات (صالة جيم متكاملة) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="gyms"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Modern+Gym+Floor'"
+                             alt="صالة جيم حديثة ومجهزة بأحدث المعدات"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black text-xs shadow-md">
+                        صالات ومعدات
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">مساحات تدريب واسعة ومتكاملة</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">أحدث أجهزة المقاومة والكارديو مصممة لتوفير تجربة تدريب مريحة واحترافية.</p>
+                    </div>
+                </div>
+
+                <!-- صورة 4: رفع أوزان ثقيلة (بنش برس) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="heavy"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Heavy+Barbell+Training'"
+                             alt="تمرين رفع الأوزان العالية بالبار الحديدي"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black text-xs shadow-md">
+                        رفع أوزان ثقيلة
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">تحدي الأوزان الحرة والبار</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">إحساس الحديد الحقيقي لتحطيم أرقامك القياسية في تمارين القوة والتحمل.</p>
+                    </div>
+                </div>
+
+                <!-- صورة 5: أبطال وعضلات (تمرين الذراعين والكتف) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="bodybuilders"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Muscular+Athlete+Workout'"
+                             alt="رياضي معضل يتمرن بالدمبلز الثقيلة"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymBlue-700 text-gymYellow-400 border border-gymYellow-400/40 font-black text-xs shadow-md">
+                        أبطال وعضلات
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">تركيز عالٍ وضخامة عضلية</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">تمارين مكثفة بالدمبلز لاستهداف عضلات الذراعين والأكتاف بأقصى كفاءة.</p>
+                    </div>
+                </div>
+
+                <!-- صورة 6: صالات ومعدات (صف الدمبلز الحديدية) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="gyms"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Dumbbells+Rack+Gym'"
+                             alt="تشكيلة واسعة من الدمبلز الحديدية في الجيم"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black text-xs shadow-md">
+                        صالات ومعدات
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">مجموعة دامبلز كاملة لجميع الأوزان</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">تدرج كامل في الأوزان يناسب المبتدئين والمحترفين في صالات الحديد الاحترافية.</p>
+                    </div>
+                </div>
+
+                <!-- صورة 7: رفع أوزان ثقيلة (بنش برس بالبار) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="heavy"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Bench+Press+Power'"
+                             alt="تمرين البنش برس بأوزان ثقيلة"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black text-xs shadow-md">
+                        رفع أوزان ثقيلة
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">تمارين الصدر والقوة القصوى</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">أداء احترافي وإشراف تدريبي لضمان الأمان والنتائج السريعة.</p>
+                    </div>
+                </div>
+
+                <!-- صورة 8: أبطال وعضلات (تمرين الظهر والكتف) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="bodybuilders"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Back+Muscles+Training'"
+                             alt="بناء عضلات الظهر في الجيم"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymBlue-700 text-gymYellow-400 border border-gymYellow-400/40 font-black text-xs shadow-md">
+                        أبطال وعضلات
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">قوة عضلات الظهر والبار الحر</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">بناء بنية جسدية قوية ومتناسقة بفضل التمارين المركبة والالتزام اليومي.</p>
+                    </div>
+                </div>
+
+                <!-- صورة 9: صالات ومعدات (أقراص الأوزان المعدنية) -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-gymBlue-900 border-2 border-gymBlue-800 hover:border-gymYellow-400 transition-all duration-300 shadow-xl cursor-pointer"
+                     data-category="gyms"
+                     onclick="openLightbox(this)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/900x675/1E3A8A/FACC15?text=Metal+Plates+Gym'"
+                             alt="أقراص أوزان معدنية وصالة تدريب"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymBlue-950 via-gymBlue-950/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black text-xs shadow-md">
+                        صالات ومعدات
+                    </span>
+                    <div class="absolute top-4 left-4 w-10 h-10 rounded-xl bg-gymBlue-950/80 text-gymYellow-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-6">
+                        <h3 class="text-lg font-black text-white group-hover:text-gymYellow-400 transition-colors">أقراص أوزان حديدية أصيلة</h3>
+                        <p class="text-blue-200 text-xs mt-1 line-clamp-2">تماماً كما في Faouzi's Gym: معدات صلبة تمنحك متعة التدريب الحقيقي.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تكبير الصور (Lightbox Modal) -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-gymBlue-950/95 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-4xl w-full bg-gymBlue-900 rounded-3xl border-2 border-gymYellow-400/50 overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 left-4 z-10 w-11 h-11 rounded-2xl bg-gymBlue-950/90 hover:bg-gymYellow-400 text-white hover:text-gymBlue-950 flex items-center justify-center text-xl font-bold transition-colors cursor-pointer" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="bg-black flex items-center justify-center max-h-[70vh] overflow-hidden">
+                <img id="lightboxImg" src="" alt="" class="w-full h-auto max-h-[70vh] object-contain">
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gymBlue-900">
+                <div>
+                    <span id="lightboxBadge" class="inline-block px-3 py-1 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black text-xs mb-2"></span>
+                    <h3 id="lightboxTitle" class="text-xl sm:text-2xl font-black text-white"></h3>
+                    <p id="lightboxDesc" class="text-blue-200 text-sm mt-1"></p>
+                </div>
+                <a href="#join" onclick="closeLightbox()" class="shrink-0 px-6 py-3 rounded-xl bg-gymYellow-400 hover:bg-gymYellow-500 text-gymBlue-950 font-black text-sm text-center transition-all">
+                    ابدأ تمرينك الآن
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم التقييمات وآراء المتدربين (Reviews Section) -->
+    <section id="reviews" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+                <div class="text-center md:text-right">
+                    <span class="text-gymYellow-400 font-extrabold text-sm">تجارب حقيقية من أعضائنا</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">ماذا يقول المتدربون عن Faouzi's Gym؟</h2>
+                </div>
+                <div class="bg-gymBlue-900 border border-gymYellow-400/30 px-6 py-4 rounded-2xl flex items-center gap-4">
+                    <div class="text-4xl font-black text-gymYellow-400">4.3</div>
+                    <div>
+                        <div class="flex text-gymYellow-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="text-xs text-blue-200 mt-1">بناءً على 62 تقييم موثق</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الكلمات المفتاحية الأكثر ذكراً في التقييمات -->
+            <div class="flex flex-wrap gap-2 justify-center md:justify-start mb-10">
+                <span class="px-4 py-1.5 rounded-full bg-gymBlue-900 border border-gymBlue-700 text-xs font-bold text-gymYellow-400">المعدات (5)</span>
+                <span class="px-4 py-1.5 rounded-full bg-gymBlue-900 border border-gymBlue-700 text-xs font-bold text-blue-200">الموسيقى (4)</span>
+                <span class="px-4 py-1.5 rounded-full bg-gymBlue-900 border border-gymBlue-700 text-xs font-bold text-blue-200">المدربين (3)</span>
+                <span class="px-4 py-1.5 rounded-full bg-gymBlue-900 border border-gymBlue-700 text-xs font-bold text-blue-200">الأجهزة (3)</span>
+                <span class="px-4 py-1.5 rounded-full bg-gymBlue-900 border border-gymBlue-700 text-xs font-bold text-blue-200">أجواء ودودة (2)</span>
+            </div>
+
+            <!-- شبكة التقييمات -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- تقييم Mohamed Shabeer -->
+                <div class="bg-gymBlue-900/90 p-7 rounded-3xl border border-gymBlue-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black flex items-center justify-center">M</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Mohamed Shabeer</h4>
+                                    <span class="text-xs text-blue-300">مرشد محلي • 42 تقييم</span>
+                                </div>
+                            </div>
+                            <div class="text-gymYellow-400 text-xs">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-blue-100 text-sm leading-relaxed">
+                            "مساحة كافية جداً، ويحتوي على جميع المعدات التي تحتاجها. الأوزان الحديدية والدمبلز تمنحك إحساس الجيم الحقيقي. ابحث عن المدرب <strong class="text-gymYellow-400">راميش (Ramesh)</strong>، أكثر مدرب شغوف على الإطلاق!"
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gymBlue-800 flex justify-between items-center text-xs text-blue-400">
+                        <span>تقييم موثق</span>
+                        <span class="text-gymYellow-400 font-bold">إشادة بالمدرب والمعدات</span>
+                    </div>
+                </div>
+
+                <!-- تقييم noon -->
+                <div class="bg-gymBlue-900/90 p-7 rounded-3xl border-2 border-gymYellow-400/50 flex flex-col justify-between shadow-xl shadow-gymYellow-400/5">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-gymBlue-700 text-white font-black flex items-center justify-center">N</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">noon</h4>
+                                    <span class="text-xs text-blue-300">عضو في النادي</span>
+                                </div>
+                            </div>
+                            <div class="text-gymYellow-400 text-xs">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-blue-100 text-sm leading-relaxed">
+                            "نادي رائع جداً! بشكل عام... 🔥 <strong class="text-gymYellow-400">10/10</strong> معدات ممتازة وقيمة رائعة مقابل الاشتراك."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gymBlue-800 flex justify-between items-center text-xs text-blue-400">
+                        <span>تقييم موثق</span>
+                        <span class="text-gymYellow-400 font-bold">تقييم 10/10</span>
+                    </div>
+                </div>
+
+                <!-- تقييم Shueb Mukadam -->
+                <div class="bg-gymBlue-900/90 p-7 rounded-3xl border border-gymBlue-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-gymYellow-400 text-gymBlue-950 font-black flex items-center justify-center">S</div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Shueb Mukadam</h4>
+                                    <span class="text-xs text-blue-300">مرشد محلي • 10 تقييمات</span>
+                                </div>
+                            </div>
+                            <div class="text-gymYellow-400 text-xs">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-blue-100 text-sm leading-relaxed">
+                            "النادي والمعدات جيدة جداً ومناسبة للتدريب، مع ملاحظة أن النادي يبدأ عمله من فترة الظهيرة (الساعة 1 ظهراً) ولا يفتح في الصباح الباكر."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gymBlue-800 flex justify-between items-center text-xs text-blue-400">
+                        <span>تقييم موثق</span>
+                        <span class="text-blue-300 font-bold">ملاحظة حول الفترة المسائية</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الموقع وساعات العمل ونموذج التسجيل (Location & Booking) -->
+    <section id="location" class="py-20 bg-gymBlue-900/50 border-t border-gymBlue-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10">
+                <!-- بطاقة الموقع ومعلومات التواصل -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-gymYellow-400 font-extrabold text-sm">زورونا اليوم</span>
+                        <h2 class="text-3xl font-black text-white mt-1">الموقع وساعات العمل</h2>
+                    </div>
+
+                    <div class="bg-gymBlue-950 p-6 sm:p-8 rounded-3xl border border-gymBlue-800 space-y-6">
+                        <!-- العنوان -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gymYellow-400/15 text-gymYellow-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">العنوان الكامل</h4>
+                                <p class="text-blue-200 text-sm mt-1" dir="ltr">899M+J8V - Al Majaz 2 - Al Majaz - Sharjah</p>
+                                <p class="text-blue-300 text-xs mt-0.5">المجاز 2، منطقة المجاز، إمارة الشارقة، الإمارات العربية المتحدة</p>
+                            </div>
+                        </div>
+
+                        <!-- ساعات العمل -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gymYellow-400/15 text-gymYellow-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg">أوقات الدوام</h4>
+                                <p class="text-gymYellow-400 font-bold text-sm mt-1">يفتح يومياً الساعة 1:00 ظهراً (1:00 PM)</p>
+                                <p class="text-blue-300 text-xs mt-0.5">مناسب جداً لتمارين الظهيرة والمساء بعد الدوام</p>
+                            </div>
+                        </div>
+
+                        <!-- الهاتف -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gymYellow-400/15 text-gymYellow-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-white text-lg">رقم الهاتف المباشر</h4>
+                                <div class="flex flex-wrap items-center gap-3 mt-2">
+                                    <a href="tel:065559335" class="text-xl font-black text-white hover:text-gymYellow-400 transition-colors" dir="ltr">06 555 9335</a>
+                                    <button onclick="copyPhoneNumber()" class="px-3 py-1.5 rounded-lg bg-gymBlue-800 hover:bg-gymBlue-700 text-xs font-bold text-gymYellow-400 transition-colors flex items-center gap-1.5">
+                                        <i class="fa-regular fa-copy"></i>
+                                        <span>نسخ الرقم</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الخريطة والاتجاهات -->
+                        <div class="pt-4 border-t border-gymBlue-800 flex flex-col sm:flex-row gap-3">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Faouzi's+Gym+899M+J8V+Al+Majaz+2+Sharjah" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-5 rounded-xl bg-gymYellow-400 hover:bg-gymYellow-500 text-gymBlue-950 font-extrabold text-sm text-center transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>احصل على الاتجاهات (Google Maps)</span>
+                            </a>
+                            <a href="tel:065559335" class="py-3.5 px-5 rounded-xl bg-gymBlue-800 hover:bg-gymBlue-700 text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>اتصل الآن</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نموذج حجز حصة تجريبية / استفسار عن الاشتراكات -->
+                <div id="join" class="lg:col-span-6">
+                    <div class="bg-gradient-to-br from-gymBlue-800 to-gymBlue-950 p-6 sm:p-10 rounded-3xl border-2 border-gymYellow-400/40 shadow-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-gymYellow-400/20 text-gymYellow-400 text-xs font-extrabold mb-3">ابدأ رحلتك الرياضية</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white">احجز حصتك التجريبية أو استفسر عن الباقات</h3>
+                        <p class="text-blue-200 text-sm mt-2 mb-6">اترك بياناتك وسيتواصل معك فريق نادي فوزي الرياضي لتحديد موعد زيارتك.</p>
+
+                        <form id="inquiryForm" class="space-y-4">
+                            <div>
+                                <label for="fullName" class="block text-sm font-bold text-blue-100 mb-1.5">الاسم الكامل</label>
+                                <input type="text" id="fullName" required placeholder="أدخل اسمك الكريم" class="w-full px-4 py-3.5 rounded-xl bg-gymBlue-950 border border-gymBlue-700 text-white placeholder-blue-400 focus:outline-none focus:border-gymYellow-400 transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-bold text-blue-100 mb-1.5">رقم الهاتف المتحرك (الإمارات)</label>
+                                <input type="tel" id="phone" required placeholder="05X XXX XXXX" dir="ltr" class="w-full px-4 py-3.5 rounded-xl bg-gymBlue-950 border border-gymBlue-700 text-white placeholder-blue-400 text-right focus:outline-none focus:border-gymYellow-400 transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="goal" class="block text-sm font-bold text-blue-100 mb-1.5">الهدف الرياضي المفضل</label>
+                                <select id="goal" class="w-full px-4 py-3.5 rounded-xl bg-gymBlue-950 border border-gymBlue-700 text-white focus:outline-none focus:border-gymYellow-400 transition-colors">
+                                    <option value="bodybuilding">كمال الأجسام وبناء العضلات</option>
+                                    <option value="fitness">اللياقة البدنية والجمباز</option>
+                                    <option value="weightloss">إنقاص الوزن وتحسين الصحة</option>
+                                    <option value="trial">تجربة النادي ليوم واحد</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gymYellow-400 hover:bg-gymYellow-500 text-gymBlue-950 font-black text-lg shadow-lg shadow-gymYellow-400/20 transition-all transform hover:-translate-y-0.5 mt-2">
+                                إرسال الطلب الآن
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-gymBlue-950 border-t border-gymBlue-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-right">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gymYellow-400 flex items-center justify-center text-gymBlue-950 font-black">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <div>
+                    <span class="font-black text-white">FAOUZI'S <span class="text-gymYellow-400">GYM</span></span>
+                    <p class="text-xs text-blue-400">المجاز 2 - الشارقة • هاتف: <span dir="ltr">06 555 9335</span></p>
+                </div>
+            </div>
+            <p class="text-xs text-blue-400">© 2026 Faouzi's Gym. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- السكربتات التفاعلية -->
+    <script>
+        // التحكم في قائمة الهواتف المحمولة
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // إغلاق القائمة عند الضغط على أي رابط
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // دالة إظهار الإشعار التفاعلي (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // نسخ رقم الهاتف إلى الحافظة بطريقة متوافقة مع جميع المتصفحات
+        function copyPhoneNumber() {
+            const phoneText = "06 555 9335";
+            const tempInput = document.createElement("input");
+            tempInput.value = phoneText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("تم نسخ رقم هاتف النادي: 06 555 9335");
+        }
+
+        // معالجة نموذج التسجيل والاستفسار
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            if (name) {
+                showToast(`شكراً لك يا ${name}! تم استلام طلبك وسنتواصل معك قريباً.`);
+                this.reset();
+            }
+        });
+
+        // فلترة معرض الصور
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // تحديث مظهر الأزرار
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gymYellow-400', 'text-gymBlue-950', 'font-black', 'shadow-lg', 'shadow-gymYellow-400/20');
+                    b.classList.add('bg-gymBlue-900', 'text-blue-100', 'border', 'border-gymBlue-700', 'font-bold');
+                });
+                btn.classList.remove('bg-gymBlue-900', 'text-blue-100', 'border', 'border-gymBlue-700', 'font-bold');
+                btn.classList.add('bg-gymYellow-400', 'text-gymBlue-950', 'font-black', 'shadow-lg', 'shadow-gymYellow-400/20');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // فتح نافذة تكبير الصورة (Lightbox)
+        function openLightbox(cardElement) {
+            const img = cardElement.querySelector('img');
+            const badge = cardElement.querySelector('span').textContent.trim();
+            const title = cardElement.querySelector('h3').textContent.trim();
+            const desc = cardElement.querySelector('p').textContent.trim();
+
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightboxImg').alt = img.alt;
+            document.getElementById('lightboxBadge').textContent = badge;
+            document.getElementById('lightboxTitle').textContent = title;
+            document.getElementById('lightboxDesc').textContent = desc;
+
+            document.getElementById('lightboxModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق نافذة تكبير الصورة
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // إغلاق النافذة بزر Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
